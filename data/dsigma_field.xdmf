@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <Topology TopologyType="Tetrahedron" NumberOfElements="9179" NodesPerElement="4">
+        <DataItem Dimensions="9179 4" NumberType="Int" Format="HDF">dsigma_field.h5:/Mesh/mesh/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XYZ">
+        <DataItem Dimensions="2087 3" Format="HDF">dsigma_field.h5:/Mesh/mesh/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="dsigma_recon" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="dsigma_recon" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="dsigma_recon" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="9179 1" Format="HDF">dsigma_field.h5:/Function/dsigma_recon/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

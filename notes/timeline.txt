@@ -1,0 +1,265 @@
+Perfect — that’s the **right priority**.
+We’ll **lock the code first**, then convert it into a clean, submission-safe thesis.
+
+Below is a **realistic, week-by-week + day-by-day plan** that many MSc students successfully use when they have **~1 month left**. This is **not theoretical** — it’s executable.
+
+---
+
+# ✅ 30-Day Thesis Completion Plan (Code-First, 3D Only)
+
+## 🎯 Final Thesis Target (what you must have at Day 30)
+
+You do **NOT** need a perfect system.
+
+You **DO need**:
+
+* ✔️ Working **3D EIT forward solver (CEM)**
+* ✔️ Frequency-difference simulation **OR** single-frequency baseline
+* ✔️ One **working reconstruction approach** (PINN *or* classical)
+* ✔️ Clear **figures + explanation**
+* ✔️ Clean thesis structure
+
+That is enough to **pass comfortably**.
+
+---
+
+## 🔴 WEEK 1 (Days 1–7): 3D Forward Model (MOST IMPORTANT)
+
+### 🎯 Goal
+
+> A **reliable, correct 3D forward solver** that produces electrode voltages.
+
+---
+
+### Day 1–2: Environment & Structure
+
+**Deliverables**
+
+* Choose FEM stack → **dolfinx/FEniCS**
+* Create clean repo structure:
+
+```
+eit_3d_thesis/
+├── mesh/
+├── forward/
+├── stimulation/
+├── data/
+├── figures/
+├── utils/
+└── README.md
+```
+
+✔️ No PINN
+✔️ No inverse
+✔️ No FD yet
+
+---
+
+### Day 3–4: 3D Geometry + Mesh
+
+**Tasks**
+
+* Simple 3D leg geometry (cylinder or elliptical)
+* 16 electrodes as physical surfaces
+* One volume tag
+
+**Deliverables**
+
+* `.msh` file
+* Visualization screenshot
+* Script to regenerate mesh
+
+**Sanity checks**
+
+* Each electrode has non-zero area
+* Correct number of tags
+
+---
+
+### Day 5–6: Complete Electrode Model (CEM)
+
+**This is the core**
+
+* Implement:
+
+  * Unknown potential field `u(x)`
+  * Unknown electrode voltages `U_k`
+  * Contact impedance `z_k`
+  * Current constraints
+  * Gauge fixing
+
+**Deliverables**
+
+* Solve forward problem for **one stimulation**
+* Extract electrode voltages
+
+**Validation**
+
+* Current conservation
+* Linear scaling (2I → 2V)
+
+---
+
+### Day 7: Adjacent Stimulation Patterns
+
+**Deliverables**
+
+* Loop over all 16 patterns
+* Voltage matrix shape: `(16 patterns × 16 electrodes)`
+* Plot electrode voltages
+
+📌 **At this point: you already have a thesis-worthy result**
+
+---
+
+## 🟠 WEEK 2 (Days 8–14): Frequency Difference + Validation
+
+### 🎯 Goal
+
+> Show that your system responds differently to conductivity changes and frequency.
+
+---
+
+### Day 8–9: Multi-frequency Forward Solve
+
+**Tasks**
+
+* Add σ(ω) model (simple is enough)
+* Solve at ω₁ and ω₂
+* Compute ΔV = V(ω₁) − V(ω₂)
+
+**Deliverables**
+
+* FD voltage plots
+* Noise-free baseline
+
+---
+
+### Day 10–11: Phantom Experiments
+
+**Tasks**
+
+* Add thin subcutaneous shell
+* Increase conductivity locally
+* Compare voltages with baseline
+
+**Deliverables**
+
+* Voltage difference figures
+* Clear contrast explanation
+
+---
+
+### Day 12–14: Documentation & Cleanup
+
+**Tasks**
+
+* Comment code
+* Save configs
+* Freeze forward solver
+
+🚫 No more changes unless critical
+
+---
+
+## 🟡 WEEK 3 (Days 15–21): Reconstruction (KEEP IT SIMPLE)
+
+### 🎯 Goal
+
+> One reconstruction that **works and can be explained**
+
+---
+
+### Option A (FASTER, SAFER): Classical Inverse
+
+* Linearized Jacobian
+* Tikhonov or TV regularization
+* Coarse resolution
+
+**OR**
+
+### Option B (If you insist): 3D PINN (minimal)
+
+* Small network
+* One frequency
+* One phantom
+* No fancy operators
+
+📌 **My honest recommendation:**
+Do **classical inverse first**, then PINN as *extension*.
+
+---
+
+### Deliverables
+
+* One reconstructed 3D conductivity image
+* Comparison with true phantom
+* Error metric (L2 or Dice)
+
+---
+
+## 🟢 WEEK 4 (Days 22–30): Write the Thesis (FAST, CONTROLLED)
+
+### 🎯 Goal
+
+> Convert **code + figures → thesis**
+
+---
+
+### Day 22–24: Write Chapters 1–3
+
+* Introduction
+* Literature (focused)
+* Methodology (clean diagrams, no code)
+
+---
+
+### Day 25–27: Results & Discussion
+
+* Forward validation
+* FD-EIT results
+* Reconstruction
+
+---
+
+### Day 28–29: Conclusion & Formatting
+
+* Contributions
+* Limitations
+* Future work
+* TU formatting
+
+---
+
+### Day 30: Supervisor Submission
+
+* Clean PDF
+* Confidence
+
+---
+
+## 🔑 Rules That Will Save Your Thesis
+
+1. **If forward model fails → stop everything**
+2. **Figures > equations**
+3. **Working simple > broken advanced**
+4. **Supervisor clarity > novelty**
+
+---
+
+## ✅ Next step (IMPORTANT)
+
+Reply with:
+
+```
+I choose FEM stack: A (dolfinx) or B (SciPy)
+```
+
+Then I’ll give you:
+
+* Exact install commands
+* Folder template
+* First working 3D forward code
+
+You’re doing this the **right way** now.
+We can finish this in a month — no panic, just execution.
